@@ -349,3 +349,6 @@ table.spec.ed.wp5{table-layout:fixed}table.spec.ed.wp5 thead th:nth-child(1){wid
 .pod-disc{font-size:12.5px;line-height:1.5;opacity:.85;margin-top:10px}
 
 .adv p.bio{margin-top:12px;font-size:14.5px;line-height:1.55;color:#AFC0D8}
+
+/* Dec 7 2026: cue that the card rows scroll sideways */
+.swipe{font-size:14px;margin:28px 0 -24px;opacity:.75}@media(min-width:1001px){.swipe.r5{display:none}}
