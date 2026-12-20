@@ -352,3 +352,6 @@ table.spec.ed.wp5{table-layout:fixed}table.spec.ed.wp5 thead th:nth-child(1){wid
 
 /* Dec 7 2026: cue that the card rows scroll sideways */
 .swipe{font-size:14px;margin:28px 0 -24px;opacity:.75}@media(min-width:1001px){.swipe.r5{display:none}}
+
+/* Dec 20 2026: white paper stat cards wrap on narrow screens (no 7 px overflow at 375 px) */
+@media(max-width:700px){.facts div{min-width:0}.facts.xl.light b{white-space:normal;overflow-wrap:anywhere}}
