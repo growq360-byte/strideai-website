@@ -51,10 +51,29 @@
 <script>document.querySelectorAll('[data-yt]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-yt'),f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;b.parentNode.replaceChild(f,b)})});
 document.querySelectorAll('[role=tablist]').forEach(function(tl){var tabs=[].slice.call(tl.querySelectorAll('[role=tab]'));function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});t.addEventListener('keydown',function(ev){var k=ev.key,j=i;if(k==='ArrowDown'||k==='ArrowRight')j=(i+1)%tabs.length;else if(k==='ArrowUp'||k==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else if(k==='Home')j=0;else if(k==='End')j=tabs.length-1;else return;ev.preventDefault();tabs[j].focus();sel(tabs[j])})})});document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){var n=document.getElementById('nav'),b=document.querySelector('.menu');if(n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='Menu';b.focus()}}});</script>
 <script id="saReserveJs">
+// Capture only approved placements on direct campaign links. Never save arbitrary query values.
+function saReservationReference(){
+  if(!window.URLSearchParams)return '';
+  var q=new URLSearchParams(location.search), placement=q.get('utm_content')||'';
+  if(q.get('utm_source')!=='instagram'||q.get('utm_medium')!=='social'||q.get('utm_campaign')!=='founders')return '';
+  if(!/^(bio|story[1-7]|feed[1-7])$/.test(placement))return '';
+  return '[Campaign: Instagram / founders / '+placement+']';
+}
+var saReference=saReservationReference();
+if(saReference){
+  var saNote=document.getElementById('msg');
+  saNote.maxLength=600-saReference.length-2;
+  document.getElementById('msgw').textContent+=' We include this referral with your reservation. '+saReference;
+}
+function saReservationNote(value){
+  var note=value.trim();
+  if(!saReference||note.length+saReference.length+2>600)return note;
+  return note?note+'\n\n'+saReference:saReference;
+}
 function saReserve(ev,f){ev.preventDefault();var st=document.getElementById('rs'),b=f.querySelector('button[type=submit]');
 var v=function(n){return f[n]&&f[n].value?String(f[n].value).trim():''};
 var body={product:v('prod'),quantity:v('qty'),use:v('use'),sizesys:v('sizesys'),size:v('size'),width:v('width'),arch:v('arch'),usual:v('usual'),sport:v('sport'),
-name:v('nm'),org:v('org'),state:v('st'),email:v('em'),news:v('news')==='Yes',message:v('msg'),adult_us:!!f.adult.checked,agree:!!f.agree.checked,website:v('website'),source:'web'};
+name:v('nm'),org:v('org'),state:v('st'),email:v('em'),news:v('news')==='Yes',message:saReservationNote(v('msg')),adult_us:!!f.adult.checked,agree:!!f.agree.checked,website:v('website'),source:'web'};
 if(body.product==='smart-shoe'||body.product==='both'){body.stype=v('stype');body.color=v('color')}
 b.disabled=true;st.textContent='Sending your reservation.';
 fetch('https://app.strideai.net/api/reserve',{method:'POST',headers:{'Content-Type':'application/json','x-strideai':'1'},body:JSON.stringify(body)})
@@ -62,6 +81,6 @@ fetch('https://app.strideai.net/api/reserve',{method:'POST',headers:{'Content-Ty
 .then(function(x){b.disabled=false;if(x.s===200&&x.j.ok){var ref=typeof x.j.reference==='string'?x.j.reference.replace(/[^A-Za-z0-9_-]/g,'').slice(0,64):'';st.textContent=ref?'Reserved. Your reference is '+ref+'. No payment was taken. We will email you before anything ships. To cancel, email Cancel and your reference to support@strideai.net.':'Reserved. No payment was taken. We will email you before anything ships. To cancel, email Cancel to support@strideai.net.';f.reset();return}
 if(x.s>=400&&x.s<500&&x.s!==404){var d=x.j&&typeof x.j.detail==='string'?x.j.detail:'please check the form';st.textContent=d.charAt(0).toUpperCase()+d.slice(1)+'.';return}
 saReserveMail(f)})["catch"](function(){b.disabled=false;saReserveMail(f)});return false}
-function saReserveMail(f){var s=encodeURIComponent('StrideAI reservation: '+f.prod.options[f.prod.selectedIndex].text+' x '+f.qty.options[f.qty.selectedIndex].text),b=encodeURIComponent('Product: '+f.prod.options[f.prod.selectedIndex].text+'\nQuantity: '+f.qty.options[f.qty.selectedIndex].text+'\nFor: '+f.use.value+'\nSize: '+(f.size.value?f.sizesys.value+' '+f.size.value:'not chosen')+', width: '+f.width.value+((f.prod.value==='smart-shoe'||f.prod.value==='both')?'\nShoe type: '+f.stype.value+', color: '+f.color.value:'')+'\nArch support preferred: '+f.arch.value+'\nA shoe that fits well: '+f.usual.value+'\nMain sport or use: '+f.sport.value+'\nOrganization: '+f.org.value+'\nUS state: '+f.st.value+'\nCountry: United States'+'\nAlso send me the monthly roundup: '+f.news.value+'\nEmail: '+f.em.value+'\n\n'+f.msg.value+'\n\n'+f.nm.value);location.href='mailto:support@strideai.net?subject='+s+'&body='+b;document.getElementById('rs').textContent='Your email app should now open with your reservation ready to send. Delivery is conditional on FCC equipment authorization; if it is not completed, your reservation simply ends and you owe nothing. If your email app does not open, email support@strideai.net.'}
+function saReserveMail(f){var s=encodeURIComponent('StrideAI reservation: '+f.prod.options[f.prod.selectedIndex].text+' x '+f.qty.options[f.qty.selectedIndex].text),b=encodeURIComponent('Product: '+f.prod.options[f.prod.selectedIndex].text+'\nQuantity: '+f.qty.options[f.qty.selectedIndex].text+'\nFor: '+f.use.value+'\nSize: '+(f.size.value?f.sizesys.value+' '+f.size.value:'not chosen')+', width: '+f.width.value+((f.prod.value==='smart-shoe'||f.prod.value==='both')?'\nShoe type: '+f.stype.value+', color: '+f.color.value:'')+'\nArch support preferred: '+f.arch.value+'\nA shoe that fits well: '+f.usual.value+'\nMain sport or use: '+f.sport.value+'\nOrganization: '+f.org.value+'\nUS state: '+f.st.value+'\nCountry: United States'+'\nAlso send me the monthly roundup: '+f.news.value+'\nEmail: '+f.em.value+'\n\n'+saReservationNote(f.msg.value)+'\n\n'+f.nm.value);location.href='mailto:support@strideai.net?subject='+s+'&body='+b;document.getElementById('rs').textContent='Your email app should now open with your reservation ready to send. Delivery is conditional on FCC equipment authorization; if it is not completed, your reservation simply ends and you owe nothing. If your email app does not open, email support@strideai.net.'}
 </script>
 <script id="saReserveToggle">(function(){var f=document.getElementById('reserve');if(!f)return;var fs=f.stype&&f.stype.closest('fieldset');function t(){var p=f.prod.value,shoe=p==='smart-shoe'||p==='both';if(fs)fs.style.display=shoe?'':'none';f.size.required=p!=='program'}f.prod.addEventListener('change',t);f.addEventListener('reset',function(){setTimeout(t,0)});t()})();</script></body></html>
