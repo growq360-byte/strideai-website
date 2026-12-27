@@ -414,3 +414,24 @@ table.spec.ed.wp5{table-layout:fixed}table.spec.ed.wp5 thead th:nth-child(1){wid
 .dot{width:32px;height:32px;background:transparent;position:relative}.dot::before{content:"";position:absolute;left:11px;top:11px;width:10px;height:10px;border-radius:50%;background:#C7D2E0}.dot[aria-current="true"]{background:transparent}.dot[aria-current="true"]::before{background:var(--blue)}
 .laptop+.base{margin:0 -2%;max-width:104%}@media(max-width:900px){.laptop+.base{margin:0}}
 @media(min-width:701px) and (max-width:1180px){.xhero::after{background:linear-gradient(90deg,rgba(7,19,48,.96) 0%,rgba(7,19,48,.9) 50%,rgba(7,19,48,.45) 78%,rgba(7,19,48,.2)),linear-gradient(0deg,rgba(7,19,48,.92) 0%,transparent 50%)}.xhero .wrap p,.xhero .wrap p.fcc{max-width:560px!important}}
+/* social:start */
+.social{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.social li{margin:0}
+.social a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);color:#C9D6EA;text-decoration:none;transition:color .15s,border-color .15s,background .15s}
+.social a:hover{color:var(--deep);background:var(--cyan);border-color:var(--cyan);text-decoration:none}
+.social a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:50%}
+.social svg{width:20px;height:20px;fill:currentColor;display:block}
+footer .follow{margin-top:22px}
+footer .follow h4{margin-bottom:10px}
+.social.light a{border-color:var(--line);color:var(--navy);background:#fff}
+.social.light a:hover{color:#fff;background:var(--navy);border-color:var(--navy)}
+.social.light a:focus-visible{outline-color:var(--blue)}
+.follow-block{margin-top:28px}
+.follow-block h3{margin-bottom:6px}
+.follow-block p{margin:0 0 12px}
+.lnk{max-width:520px;margin:0 auto;text-align:center}
+.lnk .lnk-logo{margin:0 auto 14px}
+.lnk ul.lnk-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.lnk .lnk-list a.btn{display:flex;justify-content:center;width:100%;min-height:52px;box-sizing:border-box;text-align:center}
+.lnk .social{justify-content:center;margin-top:28px}
+/* social:end */
