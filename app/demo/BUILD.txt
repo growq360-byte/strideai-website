@@ -1,0 +1,2 @@
+StrideAI phone app demo, built from strideai-capture 3c7cdcc (iOS target, demo only, no server).
+Regenerate: python3 website/build_app_page_demo.py --site <website checkout> --shots
