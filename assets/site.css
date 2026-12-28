@@ -54,7 +54,7 @@ p{margin:0 0 1em;max-width:68ch}
 section{padding:96px 0}
 section.tight{padding:64px 0}
 .pale{background:var(--paper)}
-.dark{background:var(--deep);color:#C9D6EA}.dark h2,.dark h3{color:#fff}.dark a{color:#7FD8EE}
+.dark{background:var(--deep);color:#C9D6EA}.dark .small{color:#A9B8CE}.dark h2,.dark h3{color:#fff}.dark a{color:#7FD8EE}
 .kicker{font-size:15px;font-weight:650;color:var(--blue);margin:0 0 14px}
 .dark .kicker{color:var(--cyan)}
 .lead{font-size:20px;line-height:1.55;color:var(--body);max-width:40em}
@@ -218,7 +218,7 @@ h2{font-weight:780;letter-spacing:-.035em}
 .card .t{position:relative;z-index:2;padding:30px}
 .card h3{color:#fff;font-size:clamp(26px,2.6vw,34px);margin-bottom:8px}
 .card p{color:#D6E1F0;margin:0 0 16px;max-width:30em}
-.card .go{display:inline-block;font-weight:650;color:var(--blue)}
+.card .go{display:inline-block;font-weight:650;color:var(--cyan)}
 .card:hover .go{text-decoration:underline}
 @media(max-width:800px){.cards{grid-template-columns:1fr}.card{min-height:360px}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}}
@@ -281,7 +281,7 @@ form.contact+div .btn,.split>div>.btn.cy{margin-bottom:28px}
 .prods.one .prod .pimg img{transform:none;object-position:60% 50%}
 .prod .pt{padding:26px 30px 30px}.prod h3{color:#fff;font-size:30px;margin-bottom:6px}.prod p{color:#C9D6EA}
 .price{font-size:15px;color:#9FB2CF;margin:6px 0 14px}.price b{color:#fff;font-size:22px;margin-left:4px}
-.prod .go{color:var(--blue);font-weight:650}
+.prod .go{color:var(--cyan);font-weight:650}.prod p a:not(.btn){color:var(--cyan)}
 .dark .card .go,.dark .prod .go{color:var(--cyan)}
 section:not(.dark) .price{color:var(--muted)} section:not(.dark) .price b{color:var(--ink)}
 .prod .price{color:#9FB2CF}.prod .price b{color:#fff}
@@ -330,7 +330,7 @@ table.pricet{width:100%;border-collapse:collapse;color:#C9D6EA;margin:4px 0 10px
 .rbig:first-child .rimg{height:100%}
 .rbig .rt{padding:26px 30px 30px}
 .rbig h3{color:#fff;font-size:clamp(24px,2.4vw,32px);margin-bottom:8px}.rbig p{color:#C9D6EA;margin:0 0 14px}
-.rbig .ruse{color:var(--blue);font-size:14px;font-weight:650;margin:0 0 8px}
+.rbig .ruse{color:var(--cyan);font-size:14px;font-weight:650;margin:0 0 8px}
 .rfit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;margin:18px 0 0!important}
 .rfit span{color:#9FB2CF;margin-right:4px}
 .rfit b{background:rgba(31,182,217,.12);border:1px solid rgba(31,182,217,.45);color:#fff;border-radius:999px;padding:4px 12px;font-weight:600}
@@ -346,12 +346,12 @@ ol.steps-wp{padding-left:0;list-style:none;margin:16px 0}ol.steps-wp li{padding:
 ol.wp-src li{margin-bottom:8px;overflow-wrap:anywhere}.wp-notices p{margin:0 0 10px}
 table.spec.ed.wp5 th[scope=row]{width:20%}table.spec.ed.wp5 td:nth-child(2){width:15%}table.spec.ed.wp5 td:nth-child(3){width:21%}table.spec.ed.wp5 td:nth-child(4){width:30%}table.spec.ed.wp5 td:nth-child(5){width:14%}
 table.spec.ed.wp5{table-layout:fixed}table.spec.ed.wp5 thead th:nth-child(1){width:20%}table.spec.ed.wp5 thead th:nth-child(2){width:15%}table.spec.ed.wp5 thead th:nth-child(3){width:21%}table.spec.ed.wp5 thead th:nth-child(4){width:30%}table.spec.ed.wp5 thead th:nth-child(5){width:14%}@media (max-width:700px){table.spec.ed.wp5{table-layout:auto}}
-.pod-disc{font-size:12.5px;line-height:1.5;opacity:.85;margin-top:10px}
+.pod-disc{font-size:12.5px;line-height:1.5;margin-top:10px}
 
 .adv p.bio{margin-top:12px;font-size:14.5px;line-height:1.55;color:#AFC0D8}
 
 /* Dec 7 2026: cue that the card rows scroll sideways */
-.swipe{font-size:14px;margin:28px 0 -24px;opacity:.75}@media(min-width:1001px){.swipe.r5{display:none}}
+.swipe{font-size:14px;margin:28px 0 -24px}@media(min-width:1001px){.swipe.r5{display:none}}
 
 /* Dec 20 2026: white paper stat cards wrap on narrow screens (no 7 px overflow at 375 px) */
 @media(max-width:700px){.facts div{min-width:0}.facts.xl.light b{white-space:normal;overflow-wrap:anywhere}}
@@ -410,7 +410,10 @@ table.spec.ed.wp5{table-layout:fixed}table.spec.ed.wp5 thead th:nth-child(1){wid
 .altcta{display:inline-block;white-space:nowrap;margin-top:10px}
 /* 27 Dec 2026 phones: the photo sits above the words, so no text is printed over the shoe; buttons stack full width */
 @media(max-width:700px){.xhero{display:block;min-height:0;padding-top:64px}.xhero::after{display:none}.xhero .bg{position:relative;inset:auto;height:min(44vh,340px);overflow:hidden}.xhero .bg img{object-position:62% 45%;animation:none}.xhero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--deep) 0%,rgba(7,19,48,0) 40%),linear-gradient(180deg,var(--deep) 0%,rgba(7,19,48,0) 22%)}.xhero .wrap{padding-top:4px;padding-bottom:44px}.xhero h1{margin-bottom:18px}.xhero .ctas{flex-direction:column;align-items:stretch}.xhero .ctas .btn{text-align:center;justify-content:center;width:100%;font-size:16px;padding:15px 16px}}
-/* 27 Dec 2026 reviewer fixes: demo dots get a 32 px tap area (dot still looks 10 px); laptop frame never wider than its column; iPad landscape hero keeps words on a darker panel */
-.dot{width:32px;height:32px;background:transparent;position:relative}.dot::before{content:"";position:absolute;left:11px;top:11px;width:10px;height:10px;border-radius:50%;background:#C7D2E0}.dot[aria-current="true"]{background:transparent}.dot[aria-current="true"]::before{background:var(--blue)}
+/* 27 Dec 2026 reviewer fixes: demo dots get a 44 px tap area (dot still looks 10 px; scoped to .demo-stage so the earlier 10 px rule no longer wins); laptop frame never wider than its column; iPad landscape hero keeps words on a darker panel */
+.demo-stage .dctl{gap:0}.demo-stage .dot{width:44px;height:44px;background:transparent;position:relative;border-radius:50%}.demo-stage .dot::before{content:"";position:absolute;left:17px;top:17px;width:10px;height:10px;border-radius:50%;background:#C7D2E0}.demo-stage .dot[aria-current="true"]{background:transparent}.demo-stage .dot[aria-current="true"]::before{background:var(--blue)}.demo-stage .dot:focus-visible{outline:3px solid var(--cyan);outline-offset:-6px}
 .laptop+.base{margin:0 -2%;max-width:104%}@media(max-width:900px){.laptop+.base{margin:0}}
 @media(min-width:701px) and (max-width:1180px){.xhero::after{background:linear-gradient(90deg,rgba(7,19,48,.96) 0%,rgba(7,19,48,.9) 50%,rgba(7,19,48,.45) 78%,rgba(7,19,48,.2)),linear-gradient(0deg,rgba(7,19,48,.92) 0%,transparent 50%)}.xhero .wrap p,.xhero .wrap p.fcc{max-width:560px!important}}
+/* 28 Dec 2026 decision 16: Pricing joins the main menu; on small laptops (1021 to 1199 px) the menu tightens so the logo keeps its size and the menu stays on one row */
+.top .brand{flex-shrink:0}
+@media(min-width:1021px) and (max-width:1199px){.nav a{padding:8px 7px;font-size:14.5px}.nav .btn{margin-left:6px;padding:10px 14px}}
