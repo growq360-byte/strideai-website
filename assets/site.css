@@ -438,3 +438,4 @@ footer .follow h4{margin-bottom:10px}
 /* 28 Dec 2026 decision 16: Pricing joins the main menu; on small laptops (1021 to 1199 px) the menu tightens so the logo keeps its size and the menu stays on one row */
 .top .brand{flex-shrink:0}
 @media(min-width:1021px) and (max-width:1199px){.nav a{padding:8px 7px;font-size:14.5px}.nav .btn{margin-left:6px;padding:10px 14px}}
+.xhero .altcta{color:#7FD9EE;font-size:15px;margin-top:0}
